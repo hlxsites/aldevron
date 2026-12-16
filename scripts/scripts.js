@@ -549,4 +549,4 @@ async function loadPage() {
 }
 
 loadPage();
-export { getCookie };
+export { getCookie }; 
