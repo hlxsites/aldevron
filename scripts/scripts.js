@@ -1,3 +1,4 @@
+
 import {
   buildBlock,
   capitalizeWords,
@@ -201,6 +202,31 @@ export function decorateMain(main) {
   decorateBlocks(main);
 }
 
+/*
+ * ================================================================
+ * ADOBE TARGET INTEGRATION - TEMPORARILY DISABLED
+ * ================================================================
+ *
+ * PURPOSE:
+ * The original Adobe Target integration is preserved below but
+ * commented out. This prevents this script from importing at.js,
+ * requesting Adobe Target offers, or executing Target event handlers.
+ *
+ * REASON:
+ * Adobe Target is no longer required. Its at.js library can create
+ * Adobe Target cookies such as:
+ *   - mbox
+ *   - at_check
+ *
+ * IMPORTANT:
+ * The original functions and configuration have NOT been deleted.
+ * They are retained here as comments for future reference or rollback.
+ *
+ * To restore Adobe Target in the future, review and uncomment this
+ * complete integration section and the await atjsPromise line below.
+ */
+
+/*
 function initATJS(path, config) {
   window.targetGlobalSettings = config;
   window.targetPageParams = function getTargetPageParams() {
@@ -283,6 +309,7 @@ atjsPromise = initATJS('./at.js', {
   console.error('Error loading at.js', e);
 });
 document.addEventListener('at-library-loaded', () => getAndApplyOffers());
+*/
 
 /**
  * Loads everything needed to get to LCP.
@@ -297,7 +324,13 @@ async function loadEager(doc) {
     await decorateTemplates(main);
     await decorateCategory(main);
     await decorateNavigation(main);
-    await atjsPromise;
+
+    /*
+     * Adobe Target is disabled, so its initialization promise is not awaited.
+     *
+     * Original code preserved for reference:
+     * await atjsPromise;
+     */
 
     await new Promise((resolve) => {
       window.requestAnimationFrame(async () => {
@@ -516,4 +549,4 @@ async function loadPage() {
 }
 
 loadPage();
-export { getCookie };
+export { getCookie }; 
