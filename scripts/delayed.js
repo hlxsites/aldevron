@@ -153,6 +153,39 @@ function sendCoveoEventPage() {
   });
 }
 
-if (!window.location.hostname.includes('localhost')) {
+/*if (!window.location.hostname.includes('localhost')) {
   sendCoveoEventPage();
+}*/
+
+
+// Coveo Analytics Consent Check
+function checkCoveoConsent() {
+  const isLocalhost = window.location.hostname.includes('localhost');
+
+  const groups = window.OneTrustActiveGroups
+    || window.OnetrustActiveGroups
+    || '';
+
+  console.log('[OneTrust] Coveo Active Groups:', groups);
+  //console.log('[Coveo] Hostname:', window.location.hostname);
+  //console.log('[Coveo] Is Localhost:', isLocalhost);
+  //console.log('[Coveo] C0002 Granted:', groups.includes('C0002'));
+
+  if (!isLocalhost && groups.includes('C0002')) {
+    console.log('[Consent] C0002 granted → Coveo loading');
+    sendCoveoEventPage();
+  } else {
+    console.log('[Consent] Coveo Analytics blocked.');
+  }
 }
+
+// Register Coveo check with OneTrust
+const previousOptanonWrapper = window.OptanonWrapper;
+
+window.OptanonWrapper = function OptanonWrapper() {
+  if (typeof previousOptanonWrapper === 'function') {
+    previousOptanonWrapper();
+  }
+
+  checkCoveoConsent();
+};
